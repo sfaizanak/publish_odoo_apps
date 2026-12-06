@@ -8,6 +8,7 @@
     "maintainers": ["Shaikh Faizan Abdul Kadar "],
     "website": "https://sfaizanak.in/",
     "license": "LGPL-3",
+    "images": ["static/description/cover.png"],
     "depends": ["point_of_sale", "mail"],
     "assets": {
         "point_of_sale._assets_pos": [
