@@ -1,21 +1,160 @@
 <section class="oe_container">
   <div class="oe_row oe_spaced">
-    <h2>POS Cashier Risk Monitor</h2>
-    <p>Explainable monitoring for unusual POS discounts, price overrides, deletions, refunds and cashier behaviour.</p>
-    <p>The module identifies transactions for review. It does not determine fraud and does not interrupt the POS payment flow.</p>
+    <div class="oe_span12" style="text-align:center;">
+      <img src="/pos_cashier_risk_monitor/static/description/cover.png" alt="POS Cashier Risk Monitor" style="max-width:100%; height:auto;"/>
+    </div>
   </div>
+</section>
+
+<section class="oe_container">
   <div class="oe_row oe_spaced">
-    <h3>Included capabilities</h3>
-    <ul>
-      <li>Configurable, safe rule catalogue with explainable risk cases.</li>
-      <li>Cashier and POS behavioural baselines with fallback selection.</li>
-      <li>Optional Isolation Forest anomaly scoring with graceful fallback.</li>
-      <li>Manager workflow, activities, critical notifications and reports.</li>
-      <li>Demo evaluation scenarios and precision/false-alert metrics.</li>
-    </ul>
+    <div class="oe_span12" style="text-align:center;">
+      <h1>POS Cashier Risk Monitor</h1>
+      <h3>Explainable monitoring for unusual POS activity</h3>
+      <p style="font-size:16px;">Help managers review unusual discounts, manual price changes, deleted lines, refunds and cashier behaviour in Odoo Point of Sale.</p>
+      <p>The module highlights potential cashier errors and risk patterns for human review. It does not make a fraud determination, accuse a cashier, or interrupt the POS payment flow.</p>
+    </div>
   </div>
+</section>
+
+<section class="oe_container">
   <div class="oe_row oe_spaced">
-    <h3>Requirements</h3>
-    <p>Odoo 19.0, Point of Sale and Discuss/Mail. Scikit-learn is optional; rule and baseline monitoring continue when it is unavailable.</p>
+    <div class="oe_span12">
+      <h2>Why test this module?</h2>
+      <p>Retail teams often have the transaction data needed to investigate unusual activity, but not a practical way to identify which orders deserve attention first. POS Cashier Risk Monitor adds a review-oriented layer to Odoo Community Edition: it records selected POS events, applies transparent rules, compares activity with historical baselines, and presents explainable risk cases to authorised reviewers.</p>
+      <p>This community release is also a research instrument. Testing it with realistic, anonymised POS data can help evaluate alert quality, false positives, reviewer acceptance, explainability and operational usefulness.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span6">
+      <h2>Core features</h2>
+      <ul>
+        <li>Configurable risk rules with safe, supported comparison operators.</li>
+        <li>Detection of high discounts, below-cost sales, drastic price changes, deletions and refunds.</li>
+        <li>POS event capture for manual price overrides and deleted order lines.</li>
+        <li>Weighted risk score from rule, anomaly and financial-impact components.</li>
+        <li>Risk levels: Low, Medium, High and Critical.</li>
+        <li>Explainable cases with observed values, expected values, deviations and exposure.</li>
+        <li>Cashier, POS and company behavioural baselines with fallback selection.</li>
+        <li>Optional Isolation Forest scoring when scikit-learn is installed and enabled.</li>
+      </ul>
+    </div>
+    <div class="oe_span6">
+      <h2>Review and reporting</h2>
+      <ul>
+        <li>Risk case list, form, kanban, graph and pivot views.</li>
+        <li>Manager workflow: New, Under Review, Resolved and Closed.</li>
+        <li>Reviewer notes, outcomes, chatter history and assigned cases.</li>
+        <li>Activities for high-risk cases and configurable critical notifications.</li>
+        <li>Idempotent case and notification handling to avoid duplicate alerts.</li>
+        <li>Evaluation runs for comparing expected alerts with observed results.</li>
+        <li>Demo scenarios covering normal sales, discounts, overrides, deletions and refunds.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>How it works</h2>
+      <ol>
+        <li><strong>Enable monitoring per POS.</strong> Existing POS behaviour remains unchanged when monitoring is disabled.</li>
+        <li><strong>Capture operational events.</strong> The POS can record manual price overrides and deleted lines with a unique event identifier.</li>
+        <li><strong>Analyse completed orders.</strong> A scheduled job processes monitored orders in bounded batches and supports retry after failure.</li>
+        <li><strong>Evaluate transparent rules.</strong> Rules are scoped to a company or POS and use configured thresholds, severity and exposure.</li>
+        <li><strong>Compare with historical behaviour.</strong> Baselines are selected from cashier, POS or company data when enough completed orders exist.</li>
+        <li><strong>Create a review case.</strong> The system groups triggered findings, calculates a score and records reasons for the reviewer.</li>
+        <li><strong>Keep the decision with the manager.</strong> Reviewers classify the outcome and close the case after investigation.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Initial detection catalogue</h2>
+      <p>Seed rules are installed conservatively and can be reviewed or adjusted by a risk administrator.</p>
+      <table class="table table-bordered">
+        <thead><tr><th>Pattern</th><th>What it helps review</th></tr></thead>
+        <tbody>
+          <tr><td>High discount</td><td>A line discount at or above the configured threshold.</td></tr>
+          <tr><td>Negative margin</td><td>A final selling price below the available product cost reference.</td></tr>
+          <tr><td>Drastic price change</td><td>A large manual price decrease or increase.</td></tr>
+          <tr><td>Line deletion</td><td>Repeated or high-value deleted lines.</td></tr>
+          <tr><td>Refund activity</td><td>Unlinked, high-value or repeated refunds.</td></tr>
+          <tr><td>Combined activity</td><td>An order containing both a manual override and a deletion.</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span6">
+      <h2>Scoring and explainability</h2>
+      <p>Scores are normalised to 0–100. The default policy combines rule severity, behavioural anomaly and financial impact using configurable company weights. When a baseline is available, the case explanation can include the observed value, historical average, deviation and selected baseline level.</p>
+      <p>Financial exposure is an estimated amount associated with the detected activity, such as a discount difference, price decrease, refund or deleted-line value. It is not a confirmed loss.</p>
+    </div>
+    <div class="oe_span6">
+      <h2>Access and privacy</h2>
+      <ul>
+        <li>Risk Administrator: configure rules, thresholds, models and monitoring policy.</li>
+        <li>Risk Manager: review, classify, resolve and close cases.</li>
+        <li>Monitoring User: access assigned cases and add review information.</li>
+        <li>Company-based record rules support multi-company environments.</li>
+        <li>Event metadata is intended for operational values only; do not store payment or personal data.</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Community testing guide</h2>
+      <ol>
+        <li>Use a test database running Odoo 19 Community Edition.</li>
+        <li>Install the module and enable monitoring on one test POS configuration.</li>
+        <li>Run ordinary sales and controlled test scenarios for discounts, price changes, deletions and refunds.</li>
+        <li>Wait for the scheduled analysis or use the administrator analysis action on a completed order.</li>
+        <li>Open <strong>Point of Sale → Risk Monitoring</strong> and review the generated case and reasons.</li>
+        <li>For baseline testing, create enough completed test orders for the configured sample threshold.</li>
+        <li>Record false positives, missed alerts, explanation quality, processing time and reviewer experience.</li>
+      </ol>
+      <p>Please test with anonymised or synthetic data. Do not use the module as the sole basis for disciplinary, employment, legal or financial decisions.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Compatibility and requirements</h2>
+      <ul>
+        <li><strong>Odoo:</strong> 19.0</li>
+        <li><strong>Edition:</strong> Community and Enterprise, subject to the installed Odoo POS environment</li>
+        <li><strong>Required applications:</strong> Point of Sale and Discuss/Mail</li>
+        <li><strong>Optional dependency:</strong> scikit-learn 1.4 or later and below 2.0 for Isolation Forest scoring</li>
+        <li><strong>License:</strong> LGPL-3</li>
+      </ul>
+      <p>Without scikit-learn, rule-based monitoring and behavioural baselines remain available. The module is designed for on-premise and Odoo.sh testing; verify your deployment policy before installing optional Python dependencies.</p>
+    </div>
+  </div>
+</section>
+
+<section class="oe_container">
+  <div class="oe_row oe_spaced">
+    <div class="oe_span12">
+      <h2>Important scope note</h2>
+      <p>This is a decision-support and research-oriented monitoring tool. A triggered case means that configured conditions or unusual behaviour deserve review. It does not prove intent, misconduct or fraud. Managers must consider business context, authorisation, customer circumstances, data quality and system configuration before recording an outcome.</p>
+      <h2>Help shape the research</h2>
+      <p>Feedback is welcome on detection quality, false alerts, missing scenarios, performance, privacy expectations, explainability and the usefulness of the review workflow. Please include your Odoo version, enabled features, anonymised scenario, expected result and observed result when reporting an issue.</p>
+    </div>
   </div>
 </section>
